@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Andrés Araya Agüero — CV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d2148;
+    --navy-light: #1a3263;
+    --navy-soft: #243a6b;
+    --gold: #d4af6a;
+    --gold-light: #e6c98a;
+    --bg: #f5f4ef;
+    --white: #ffffff;
+    --text: #1a1a1a;
+    --muted: #5a6a85;
+    --border: rgba(13, 33, 72, 0.08);
+    --shadow: 0 20px 60px -20px rgba(13, 33, 72, 0.25);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ====== Top Navigation ====== */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: rgba(13, 33, 72, 0.95);
+    backdrop-filter: blur(12px);
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(212, 175, 106, 0.15);
+  }
+  nav .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  nav .brand {
+    color: var(--white);
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 1px;
+  }
+  nav .brand span { color: var(--gold); }
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 28px;
+  }
+  nav a {
+    color: rgba(255, 255, 255, 0.75);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+    position: relative;
+  }
+  nav a:hover { color: var(--gold); }
+  nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--gold);
+    transition: width 0.3s;
+  }
+  nav a:hover::after { width: 100%; }
+
+  /* ====== Hero ====== */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 60%, var(--navy-soft) 100%);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 100px 32px 60px;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, rgba(212, 175, 106, 0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -10%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(212, 175, 106, 0.08) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 60px;
+    align-items: center;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+  }
+  .photo-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 320px;
+    aspect-ratio: 1;
+    margin: 0 auto;
+  }
+  .photo-wrap::before {
+    content: '';
+    position: absolute;
+    inset: -16px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    opacity: 0.4;
+    animation: pulse 4s ease-in-out infinite;
+  }
+  .photo-wrap::after {
+    content: '';
+    position: absolute;
+    inset: -28px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    opacity: 0.2;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.4; }
+    50% { transform: scale(1.04); opacity: 0.7; }
+  }
+  .photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid var(--gold);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+  }
+  .hero-text .tagline {
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .hero-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 6vw, 76px);
+    font-weight: 800;
+    line-height: 1.05;
+    margin-bottom: 16px;
+    letter-spacing: -1px;
+  }
+  .hero-text h1 .accent { color: var(--gold); }
+  .hero-text .role {
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 32px;
+    font-weight: 300;
+  }
+  .hero-text .role strong { color: var(--gold-light); font-weight: 600; }
+
+  .hero-contacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .contact-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--white);
+    padding: 10px 18px;
+    border-radius: 100px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.3s;
+    backdrop-filter: blur(8px);
+  }
+  .contact-pill:hover {
+    background: var(--gold);
+    color: var(--navy);
+    border-color: var(--gold);
+    transform: translateY(-2px);
+  }
+  .contact-pill svg { width: 14px; height: 14px; }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-align: center;
+    animation: float 2.5s ease-in-out infinite;
+  }
+  .scroll-hint::after {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent);
+    margin: 12px auto 0;
+  }
+  @keyframes float {
+    0%, 100% { transform: translate(-50%, 0); }
+    50% { transform: translate(-50%, 6px); }
+  }
+
+  /* ====== Sections ====== */
+  section {
+    padding: 100px 32px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .section-head {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+  .section-head .label {
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: inline-block;
+  }
+  .section-head h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--navy);
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+  }
+  .section-head .divider {
+    width: 60px;
+    height: 3px;
+    background: var(--gold);
+    margin: 20px auto 0;
+    border-radius: 2px;
+  }
+
+  /* ====== About ====== */
+  .about {
+    background: var(--white);
+  }
+  .about-card {
+    max-width: 850px;
+    margin: 0 auto;
+    background: var(--white);
+    padding: 0 20px;
+    text-align: center;
+  }
+  .about-card p {
+    font-size: 18px;
+    line-height: 1.85;
+    color: #2c3e5b;
+    font-weight: 300;
+  }
+  .quote-mark {
+    font-family: 'Playfair Display', serif;
+    font-size: 80px;
+    color: var(--gold);
+    line-height: 0.5;
+    display: block;
+    margin-bottom: 20px;
+  }
+
+  /* ====== Experience timeline ====== */
+  .timeline {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 28px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--gold) 0%, var(--gold) 60%, transparent 100%);
+  }
+  .t-item {
+    position: relative;
+    padding-left: 80px;
+    margin-bottom: 40px;
+  }
+  .t-item:last-child { margin-bottom: 0; }
+  .t-dot {
+    position: absolute;
+    left: 18px;
+    top: 4px;
+    width: 22px;
+    height: 22px;
+    background: var(--white);
+    border: 3px solid var(--gold);
+    border-radius: 50%;
+    box-shadow: 0 0 0 6px rgba(212, 175, 106, 0.15);
+  }
+  .t-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 24px 28px;
+    box-shadow: 0 6px 30px -10px rgba(13, 33, 72, 0.15);
+    border-left: 4px solid var(--navy);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .t-card:hover {
+    transform: translateX(6px);
+    box-shadow: 0 10px 40px -10px rgba(13, 33, 72, 0.25);
+    border-left-color: var(--gold);
+  }
+  .t-period {
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .t-title {
+    color: var(--navy);
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .t-org {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  /* ====== Projects ====== */
+  .projects {
+    background: linear-gradient(180deg, var(--bg) 0%, #ebe8df 100%);
+  }
+  .proj-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+  }
+  .proj-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: var(--shadow);
+    border-top: 4px solid var(--navy);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+  }
+  .proj-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+  }
+  .proj-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 30px 70px -20px rgba(13, 33, 72, 0.3);
+  }
+  .proj-card:hover::before { transform: scaleX(1); }
+  .proj-tag {
+    display: inline-block;
+    background: rgba(212, 175, 106, 0.15);
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 100px;
+    margin-bottom: 14px;
+  }
+  .proj-tag.tcu { background: rgba(13, 33, 72, 0.08); }
+  .proj-card h3 {
+    color: var(--navy);
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    line-height: 1.35;
+  }
+  .proj-card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+  .proj-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .proj-stack span {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--navy);
+    background: var(--bg);
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+  .proj-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 14px;
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+    transition: border-color 0.3s;
+  }
+  .proj-link:hover { border-color: var(--gold); }
+
+  /* ====== Skills ====== */
+  .skills-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .skills-block {
+    background: var(--white);
+    border-radius: 18px;
+    padding: 40px;
+    box-shadow: var(--shadow);
+  }
+  .skills-block h3 {
+    color: var(--navy);
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .skills-block h3 svg { width: 20px; height: 20px; color: var(--gold); }
+
+  .tech-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .tech-chip {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    color: var(--white);
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.3s;
+    cursor: default;
+    border: 1px solid transparent;
+  }
+  .tech-chip:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 10px 25px -8px rgba(13, 33, 72, 0.4);
+    background: var(--gold);
+    color: var(--navy);
+  }
+
+  .soft-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .soft-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #2c3e5b;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 14px;
+    background: var(--bg);
+    border-radius: 8px;
+    transition: all 0.3s;
+  }
+  .soft-list li:hover {
+    background: var(--navy);
+    color: var(--white);
+    transform: translateX(4px);
+  }
+  .soft-list li::before {
+    content: '✦';
+    color: var(--gold);
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  /* ====== Education + Certs ====== */
+  .edu-cert {
+    background: var(--white);
+  }
+  .ec-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .ec-block h3 {
+    color: var(--navy);
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .ec-block h3::before {
+    content: '';
+    width: 32px;
+    height: 2px;
+    background: var(--gold);
+  }
+  .ec-item {
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 14px;
+    border-left: 3px solid var(--gold);
+    transition: transform 0.3s;
+  }
+  .ec-item:hover { transform: translateX(6px); }
+  .ec-item .name {
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+  .ec-item .meta {
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  /* ====== Languages + Hobbies ====== */
+  .lang-hobbies {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+  .lang-hobbies::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: -10%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(212, 175, 106, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    transform: translateY(-50%);
+  }
+  .lang-hobbies .section-head h2 { color: var(--white); }
+  .lh-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 50px;
+    max-width: 1000px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .lh-block h3 {
+    color: var(--gold);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .lang-item {
+    margin-bottom: 18px;
+  }
+  .lang-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 14px;
+  }
+  .lang-row .level {
+    color: var(--gold-light);
+    font-weight: 500;
+  }
+  .lang-bar {
+    height: 6px;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+  .lang-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 100%);
+    border-radius: 100px;
+    transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .hobbies-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    list-style: none;
+  }
+  .hobbies-list li {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 14px 18px;
+    border-radius: 10px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.9);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s;
+    backdrop-filter: blur(8px);
+  }
+  .hobbies-list li:hover {
+    background: rgba(212, 175, 106, 0.15);
+    border-color: var(--gold);
+    transform: translateY(-2px);
+  }
+  .hobbies-list .icon {
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  /* ====== Footer ====== */
+  footer {
+    background: #0a1a3a;
+    color: rgba(255, 255, 255, 0.7);
+    padding: 50px 32px 30px;
+    text-align: center;
+  }
+  footer h4 {
+    font-family: 'Playfair Display', serif;
+    color: var(--white);
+    font-size: 24px;
+    margin-bottom: 8px;
+  }
+  footer h4 .accent { color: var(--gold); }
+  footer p { font-size: 13px; margin-bottom: 24px; }
+  .foot-links {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+  }
+  .foot-links a {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.7);
+    transition: all 0.3s;
+    text-decoration: none;
+  }
+  .foot-links a:hover {
+    background: var(--gold);
+    color: var(--navy);
+    border-color: var(--gold);
+    transform: translateY(-3px);
+  }
+  .foot-links svg { width: 16px; height: 16px; }
+  .copyright {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.4);
+    letter-spacing: 1px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 20px;
+  }
+
+  /* ====== Reveal animation ====== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s, transform 0.8s;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ====== Responsive ====== */
+  @media (max-width: 900px) {
+    nav ul { gap: 16px; }
+    nav a { font-size: 11px; }
+    .hero-inner { grid-template-columns: 1fr; text-align: center; }
+    .photo-wrap { max-width: 220px; }
+    .hero-contacts { justify-content: center; }
+    .skills-layout, .ec-grid, .lh-grid { grid-template-columns: 1fr; gap: 24px; }
+    section { padding: 70px 24px; }
+    .skills-block { padding: 28px; }
+    .timeline::before { left: 18px; }
+    .t-item { padding-left: 60px; }
+    .t-dot { left: 8px; }
+  }
+  @media (max-width: 600px) {
+    nav ul { display: none; }
+    .soft-list, .hobbies-list { grid-template-columns: 1fr; }
+    .hero-text h1 { font-size: 38px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="brand">A <span>·</span> A</div>
+    <ul>
+      <li><a href="#about">Sobre mí</a></li>
+      <li><a href="#experience">Experiencia</a></li>
+      <li><a href="#projects">Proyectos</a></li>
+      <li><a href="#skills">Habilidades</a></li>
+      <li><a href="#education">Educación</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="photo-wrap">
+      <img src="img_perfil.jpg" alt="Andrés Araya Agüero" class="photo" />
+    </div>
+    <div class="hero-text">
+      <div class="tagline">Informática Empresarial · UCR</div>
+      <h1>Andrés <span class="accent">Araya</span><br/>Agüero</h1>
+      <p class="role">En búsqueda de <strong>práctica profesional</strong> · Backend, Frontend &amp; Datos</p>
+      <div class="hero-contacts">
+        <a class="contact-pill" href="tel:+50687683425">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          +(506) 8768-3425
+        </a>
+        <a class="contact-pill" href="mailto:arayaagueroa@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          arayaagueroa@gmail.com
+        </a>
+        <a class="contact-pill" href="https://www.linkedin.com/in/andrés-araya925769223" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19a.66.66 0 000 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z"/></svg>
+          LinkedIn
+        </a>
+        <a class="contact-pill" href="https://github.com/AndresAraya-89/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          GitHub
+        </a>
+        <span class="contact-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Limón, Costa Rica
+        </span>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">Desliza</div>
+</header>
+
+<!-- ============ ABOUT ============ -->
+<section id="about" class="about reveal">
+  <div class="section-head">
+    <span class="label">— Sobre mí —</span>
+    <h2>Quién soy</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="about-card">
+    <span class="quote-mark">"</span>
+    <p>La carrera de Informática Empresarial me ha permitido integrarme en el mundo de la tecnología con la capacidad de gestionar negocios. A través de mi formación he trabajado en programación <strong>Backend y Frontend</strong>, en el área de datos con diversos gestores de BD, nubes y servidores locales o remotos, e incluso en la toma de decisiones. Mi línea de formación profesional la he ido adaptando hacia mi pasión: <strong>la interacción con los datos</strong>.</p>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section id="experience" class="experience reveal">
+  <div class="section-head">
+    <span class="label">— Trayectoria —</span>
+    <h2>Experiencia Laboral</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="timeline">
+    <div class="t-item">
+      <div class="t-dot"></div>
+      <div class="t-card">
+        <div class="t-period">2025 — 2026</div>
+        <div class="t-title">Asistente · Algoritmos y Estructura de Datos</div>
+        <div class="t-org">Universidad de Costa Rica (UCR)</div>
+      </div>
+    </div>
+    <div class="t-item">
+      <div class="t-dot"></div>
+      <div class="t-card">
+        <div class="t-period">2025</div>
+        <div class="t-title">Asistente · Fundamentos de Bases de Datos</div>
+        <div class="t-org">Universidad de Costa Rica (UCR)</div>
+      </div>
+    </div>
+    <div class="t-item">
+      <div class="t-dot"></div>
+      <div class="t-card">
+        <div class="t-period">2024 — 2025</div>
+        <div class="t-title">Asistente · Sistemas Operativos</div>
+        <div class="t-org">Universidad de Costa Rica (UCR)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section id="projects" class="projects reveal">
+  <div class="section-head">
+    <span class="label">— Portafolio —</span>
+    <h2>Proyectos Destacados</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="proj-grid">
+
+    <div class="proj-card">
+      <span class="proj-tag tcu">TCU · 2026 (en proceso)</span>
+      <h3>Sistema gestor para PYME porcícola Hermanos Araya S.A.</h3>
+      <p>Desarrollo de un sistema integral de gestión interna para una PYME del sector porcícola, abarcando control de operaciones y datos.</p>
+      <div class="proj-stack"><span>Django</span><span>SQL</span><span>Python</span></div>
+      <a class="proj-link" href="https://github.com/AndresAraya-89/Granja-Porcina-de-Ciclo-Cerrado" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        Ver en GitHub →
+      </a>
+    </div>
+
+    <div class="proj-card">
+      <span class="proj-tag tcu">TCU · 2025 — 2026</span>
+      <h3>Sitio web informativo Alamanda Tours</h3>
+      <p>Diseño, desarrollo y despliegue de la página web institucional para una PYME turística costarricense.</p>
+      <div class="proj-stack"><span>React</span><span>Vite</span><span>Cloud Deploy</span></div>
+      <a class="proj-link" href="https://alamandacr.com" target="_blank" rel="noopener">Visitar sitio →</a>
+    </div>
+
+    <div class="proj-card">
+      <span class="proj-tag">Universitario · 2025</span>
+      <h3>Sistema de informes automatizado · SYRIM</h3>
+      <p>Plataforma para una PYME que genera informes en PDF y los distribuye automáticamente vía Google Drive y WhatsApp.</p>
+      <div class="proj-stack"><span>Django</span><span>SQL</span><span>React + Vite</span><span>API</span></div>
+      <a class="proj-link" href="https://github.com/AndresAraya-89/Sistema-de-automatizacion-de-informes-" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        Ver en GitHub →
+      </a>
+    </div>
+
+    <div class="proj-card">
+      <span class="proj-tag">Universitario · 2025</span>
+      <h3>Gmil Clone · Sistema de correos electrónicos</h3>
+      <p>Aplicación tipo cliente de correo con funcionalidades completas de envío, recepción y gestión, inspirada en Gmail.</p>
+      <div class="proj-stack"><span>.NET</span><span>React</span><span>SQL Server</span></div>
+      <a class="proj-link" href="https://github.com/AndresAraya-89/Gmail_Clone" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        Ver en GitHub →
+      </a>
+    </div>
+
+    <div class="proj-card">
+      <span class="proj-tag">Universitario · 2024</span>
+      <h3>Análisis y diseño de ERP para clínica</h3>
+      <p>Desarrollo del análisis funcional y diseño arquitectónico de un sistema ERP para una clínica ficticia.</p>
+      <div class="proj-stack"><span>UML</span><span>Análisis</span><span>Diseño BD</span></div>
+    </div>
+
+    <div class="proj-card">
+      <span class="proj-tag">Universitario · 2024</span>
+      <h3>Sistema de tiquetes electrónicos para autobuses</h3>
+      <p>Aplicación para gestionar la compra y administración de tiquetes electrónicos de transporte público.</p>
+      <div class="proj-stack"><span>Java</span><span>POO</span></div>
+      <a class="proj-link" href="https://github.com/AndresAraya-89/Caso-Buses" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        Ver en GitHub →
+      </a>
+    </div>
+
+    <div class="proj-card">
+      <span class="proj-tag">Educativo · 2022 — 2023</span>
+      <h3>Juegos de estrategia · Ajedrez y Gato</h3>
+      <p>Implementación de juegos clásicos de estrategia. Ajedrez con multijugador cliente-servidor sobre red, y Gato (TicTacToe) con interfaz gráfica.</p>
+      <div class="proj-stack"><span>Java</span><span>Swing</span><span>POO</span><span>Sockets</span></div>
+      <div style="display:flex; gap:14px; flex-wrap:wrap;">
+        <a class="proj-link" href="https://github.com/AndresAraya-89/Ajedrez-Multijugador-Cliente-Servidor-" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          Ajedrez →
+        </a>
+        <a class="proj-link" href="https://github.com/AndresAraya-89/Gato-TicTacToe" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          Gato →
+        </a>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <span class="proj-tag">Adicional</span>
+      <h3>Conexión MySQL y SQL Server con Python</h3>
+      <p>Utilidad para establecer conectividad robusta a bases de datos MySQL y SQL Server desde Python con soporte de autenticación de Windows.</p>
+      <div class="proj-stack"><span>Python</span><span>MySQL</span><span>SQL Server</span></div>
+      <a class="proj-link" href="https://github.com/AndresAraya-89/Conexxion-MySQL-y-SQL-Server-a-Python" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        Ver en GitHub →
+      </a>
+    </div>
+
+    <div class="proj-card">
+      <span class="proj-tag">Participación · Drupal Camp 2026</span>
+      <h3>Drupal in a Day</h3>
+      <p>Proyecto desarrollado durante la participación en Drupal Camp, explorando capacidades del ecosistema Drupal en sitios web modernos.</p>
+      <div class="proj-stack"><span>PHP</span><span>Drupal</span></div>
+      <a class="proj-link" href="https://github.com/AndresAraya-89/drupal-in-a-day" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        Ver en GitHub →
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section id="skills" class="skills reveal">
+  <div class="section-head">
+    <span class="label">— Stack &amp; Cualidades —</span>
+    <h2>Habilidades</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="skills-layout">
+
+    <div class="skills-block">
+      <h3>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        Habilidades Técnicas
+      </h3>
+      <div class="tech-grid">
+        <div class="tech-chip">Spring Boot</div>
+        <div class="tech-chip">Django</div>
+        <div class="tech-chip">Laravel</div>
+        <div class="tech-chip">.NET</div>
+        <div class="tech-chip">React</div>
+        <div class="tech-chip">Python</div>
+        <div class="tech-chip">Java</div>
+        <div class="tech-chip">C#</div>
+        <div class="tech-chip">SQL Server</div>
+        <div class="tech-chip">MySQL</div>
+        <div class="tech-chip">Access</div>
+        <div class="tech-chip">Excel</div>
+        <div class="tech-chip">Power BI</div>
+        <div class="tech-chip">Git</div>
+        <div class="tech-chip">Cloud Computing</div>
+      </div>
+    </div>
+
+    <div class="skills-block">
+      <h3>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        Habilidades Blandas
+      </h3>
+      <ul class="soft-list">
+        <li>Compromiso</li>
+        <li>Responsabilidad</li>
+        <li>Amabilidad</li>
+        <li>Respeto</li>
+        <li>Disponibilidad</li>
+        <li>Crecimiento constante</li>
+        <li>Orden</li>
+        <li>Comunicación eficiente</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ EDUCATION + CERTS ============ -->
+<section id="education" class="edu-cert reveal">
+  <div class="section-head">
+    <span class="label">— Formación —</span>
+    <h2>Educación &amp; Certificaciones</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="ec-grid">
+
+    <div class="ec-block">
+      <h3>Educación</h3>
+      <div class="ec-item">
+        <div class="name">Bachillerato en Informática Empresarial</div>
+        <div class="meta">Universidad de Costa Rica · 2022 — 2026 (en proceso)</div>
+      </div>
+    </div>
+
+    <div class="ec-block">
+      <h3>Certificaciones &amp; Participaciones</h3>
+      <div class="ec-item">
+        <div class="name">Insignia de Fundamentos de Gestión Predictiva</div>
+        <div class="meta">2026</div>
+      </div>
+      <div class="ec-item">
+        <div class="name">Drupal Camp</div>
+        <div class="meta">2026</div>
+      </div>
+      <div class="ec-item">
+        <div class="name">Simposio UCR</div>
+        <div class="meta">2023</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ LANGUAGES + HOBBIES ============ -->
+<section class="lang-hobbies reveal">
+  <div class="section-head">
+    <span class="label">— Más sobre mí —</span>
+    <h2>Idiomas &amp; Pasatiempos</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="lh-grid">
+
+    <div class="lh-block">
+      <h3>Idiomas</h3>
+      <div class="lang-item">
+        <div class="lang-row"><span>Español</span><span class="level">Nativo</span></div>
+        <div class="lang-bar"><div class="lang-fill" data-w="100"></div></div>
+      </div>
+      <div class="lang-item">
+        <div class="lang-row"><span>Inglés</span><span class="level">Básico</span></div>
+        <div class="lang-bar"><div class="lang-fill" data-w="35"></div></div>
+      </div>
+      <div class="lang-item">
+        <div class="lang-row"><span>Francés</span><span class="level">Básico</span></div>
+        <div class="lang-bar"><div class="lang-fill" data-w="30"></div></div>
+      </div>
+    </div>
+
+    <div class="lh-block">
+      <h3>Pasatiempos</h3>
+      <ul class="hobbies-list">
+        <li><span class="icon">💪</span> Ir al gimnasio</li>
+        <li><span class="icon">🌿</span> Naturaleza, flora y fauna</li>
+        <li><span class="icon">👨‍👩‍👧</span> Compartir en familia</li>
+        <li><span class="icon">📚</span> Aprender nuevas habilidades</li>
+        <li><span class="icon">🌎</span> Actividades comunitarias ambientales</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <h4>Andrés <span class="accent">Araya</span> Agüero</h4>
+  <p>¿Hablamos? Estoy abierto a oportunidades de práctica profesional.</p>
+  <div class="foot-links">
+    <a href="mailto:arayaagueroa@gmail.com" title="Email">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+    </a>
+    <a href="tel:+50687683425" title="Teléfono">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    </a>
+    <a href="https://www.linkedin.com/in/andrés-araya925769223" target="_blank" rel="noopener" title="LinkedIn">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19a.66.66 0 000 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z"/></svg>
+    </a>
+    <a href="https://github.com/AndresAraya-89/" target="_blank" rel="noopener" title="GitHub">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+    </a>
+  </div>
+  <div class="copyright">© 2026 · Diseñado y desarrollado por Andrés Araya Agüero</div>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        // animar barras de idioma cuando aparecen
+        e.target.querySelectorAll('.lang-fill').forEach(bar => {
+          bar.style.width = bar.dataset.w + '%';
+        });
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Smooth scroll links activate offset for fixed nav
+  document.querySelectorAll('nav a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        window.scrollTo({ top: target.offsetTop - 60, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
